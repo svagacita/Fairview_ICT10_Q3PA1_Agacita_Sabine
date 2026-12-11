@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Canteen Calculator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f2;
+            color: #493b3b;
+        }
+
+        .navbar {
+            background-color: #6F8c5f;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .main-container {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .calculator {
+            background-color: white;
+            border-radius: 25px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(180, 120, 120, 0.12);
+        }
+
+        .icon {
+            font-size: 50px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 27px;
+            font-weight: 800;
+            color: #6F8c5f;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 1px solid #f0d5d5;
+            border-radius: 12px;
+            padding: 13px;
+        }
+
+        .form-control:focus {
+            border-color: #e99a9a;
+            box-shadow: 0 0 0 0.2rem rgba(233, 154, 154, 0.2);
+        }
+
+        .calculate-btn {
+            background-color: #6F8c5f;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .calculate-btn:hover {
+            background-color: #6F8c5f;
+            color: white;
+        }
+
+        .result {
+            background-color: #fff5f2;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .result h2 {
+            font-size: 14px;
+            color: #999;
+        }
+
+        #output {
+            font-size: 25px;
+            font-weight: 800;
+            color: #6F8c5f;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">School Canteen</a>
+        </div>
+    </nav>
+
+    <!-- Main Calculator -->
+    <div class="main-container">
+        <div class="calculator">
+
+
+            <h1>School Canteen Calculator</h1>
+
+            <p class="subtitle">
+                Calculate your purchase and discover your discounts!
+            </p>
+
+            <!-- Price Input -->
+            <div class="mb-3">
+                <label for="price">Price of One Item (₱)</label>
+                <input
+                    type="number"
+                    id="price"
+                    class="form-control"
+                    placeholder="Enter item price"
+                    step="any"
+                >
+            </div>
+
+            <!-- Quantity Input -->
+            <div class="mb-3">
+                <label for="quantity">Quantity</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    class="form-control"
+                    placeholder="Enter quantity"
+                    step="1"
+                >
+            </div>
+
+            <!-- Calculate Button -->
+            <button class="calculate-btn" py-click="calculate_total">
+                Calculate Total →
+            </button>
+
+            <!-- Results -->
+            <div class="result">
+                <h2>YOUR FINAL TOTAL</h2>
+                <div id="output">₱0.00</div>
+                <p id="discount" class="mb-0 mt-2">
+                    Your results will appear here.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Made with ♡ | Campus Canteen Calculator
+    </div>
+
+    <!-- Python Code -->
+    <script type="py">
+from pyscript import document
+
+def calculate_total(event):
+
+    try:
+        # Get the input values
+        price = float(document.getElementById("price").value)
+        quantity = int(document.getElementById("quantity").value)
+
+        # Check if quantity is valid
+        if quantity <= 0:
+            document.getElementById("output").innerText = "Invalid"
+            document.getElementById("discount").innerText = "Quantity must be at least 1."
+            return
+
+        # Calculate the total
+        total = price * quantity
+
+        # Apply discounts
+        if total >= 200:
+            total = total - (total * 0.10)
+            message = "You received a 10% discount!"
+
+        elif total >= 100:
+            total = total - (total * 0.05)
+            message = "You received a 5% discount!"
+
+        else:
+            message = "No discount applied."
+
+        # Display the final total
+        document.getElementById("output").innerText = "₱" + str(round(total, 2))
+        document.getElementById("discount").innerText = message
+
+    except ValueError:
+        # Handle invalid number inputs
+        document.getElementById("output").innerText = "Error"
+        document.getElementById("discount").innerText = "Please enter numbers only."
+
+    except Exception:
+        document.getElementById("output").innerText = "Error"
+        document.getElementById("discount").innerText = "Please check your inputs."
+
+    </script>
+
+</body>
+</html>
